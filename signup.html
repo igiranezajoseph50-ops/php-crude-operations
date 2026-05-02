@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGACIA // INITIALIZE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background: #0a0a0a;
+            color: #00ff9d;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 255, 150, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 150, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .login-card {
+            background: rgba(15, 15, 25, 0.95);
+            border: 2px solid #00ff9d;
+            border-radius: 12px;
+            padding: 45px 40px;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 157, 0.4),
+                0 0 60px rgba(138, 43, 226, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ff9d, #8a2be2, transparent);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #00ff9d, #00b8ff, #8a2be2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.6);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #00ff9d;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #00ff9d;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #00ff9d;
+            border-radius: 8px;
+            color: #00ff9d;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8a2be2;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            color: #00ff9d;
+            border: 2px solid #00ff9d;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+        }
+
+        .btn:hover {
+            background: #00ff9d;
+            color: #0a0a0a;
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.8);
+            transform: scale(1.03);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #00ff9d;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #8a2be2;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #ff00ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="logo">
+                <h1>LEGACIA</h1>
+            </div>
+            
+            <p class="subtitle">INITIALIZE NEW USER</p>
+
+            <form action="register.php" method="POST">
+                <div class="form-group">
+                    <label>FULL NAME</label>
+                    <input type="text" name="fullname" placeholder="Alex Rivera" required>
+                </div>
+
+                <div class="form-group">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" name="email" placeholder="you@neon-grid.net" required>
+                </div>
+
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <input type="text" name="username" placeholder="neo_user42" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CONFIRM PASSWORD</label>
+                    <input type="password" name="confirm_password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn">CREATE ACCOUNT</button>
+            </form>
+
+            <div class="footer">
+                ALREADY HAVE ACCESS? 
+                <a href="login.html">RETURN TO LOGIN</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
