@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGACIA // ADMIN CONSOLE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=VT323&amp;display=swap');
+
+    body {
+      font-family: 'VT323', monospace;
+      background: #0a0a0a;
+      color: #00f0ff;
+    }
+
+    .cyber-grid {
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .neon-text {
+      text-shadow: 
+        0 0 10px #00f0ff,
+        0 0 20px #00f0ff,
+        0 0 40px #ff00aa;
+    }
+
+    .sidebar {
+      background: linear-gradient(to bottom, #111827, #0a0a0a);
+    }
+
+    .nav-item {
+      transition: all 0.2s;
+    }
+    
+    .nav-item:hover, .nav-item-active {
+      background: rgba(0, 240, 255, 0.1);
+      color: #ff00aa;
+      border-left: 4px solid #ff00aa;
+    }
+
+    .stat-card {
+      transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+    }
+
+    .data-row:hover {
+      background: rgba(255, 0, 170, 0.1) !important;
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0, 255, 80, 0.03) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      animation: scan 8s linear infinite;
+      z-index: 9999;
+      opacity: 0.12;
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(300%); }
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen flex relative">
+
+  <!-- SCANLINE -->
+  <div class="scanline"></div>
+
+  <!-- SIDEBAR -->
+  <div class="w-72 sidebar border-r border-cyan-500/30 h-screen fixed flex flex-col">
+    <div class="p-6 border-b border-cyan-500/30 flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-pink-500 rounded flex items-center justify-center text-black font-bold text-3xl rotate-12">L</div>
+      <div>
+        <span class="text-3xl tracking-widest neon-text">LEGACIA</span>
+        <span class="block text-xs text-pink-400 tracking-widest">ADMIN CONSOLE v0.8.4</span>
+      </div>
+    </div>
+
+    <div class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
+      <a href="#" class="nav-item nav-item-active flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-gauge"></i>
+        <span>DASHBOARD</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>GAME MANAGEMENT</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-users"></i>
+        <span>NETRUNNERS</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-store"></i>
+        <span>BLACK MARKET</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>ANALYTICS</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>SECURITY LOGS</span>
+      </a>
+      <a href="#" class="nav-item flex items-center gap-3 px-6 py-4 text-lg rounded">
+        <i class="fa-solid fa-gear"></i>
+        <span>SYSTEM SETTINGS</span>
+      </a>
+    </div>
+
+    <div class="p-6 border-t border-cyan-500/30">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">AI</div>
+        <div>
+          <div class="text-sm">Welcome back, <span class="text-cyan-300">OVERLORD_01</span></div>
+          <div class="text-xs text-green-400">● ONLINE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 ml-72">
+    <!-- TOP BAR -->
+    <header class="bg-black/90 border-b border-cyan-500/30 px-8 py-5 flex items-center justify-between sticky top-0 z-50">
+      <div class="flex items-center gap-6">
+        <h1 class="text-4xl neon-text tracking-wider">ADMIN DASHBOARD</h1>
+        <div class="px-4 py-1 bg-green-900/30 text-green-400 text-sm rounded-full border border-green-400/30 flex items-center gap-2">
+          <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+          SYSTEM STABLE
+        </div>
+      </div>
+
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-2 text-sm">
+          <i class="fa-solid fa-clock"></i>
+          <span id="current-time"></span>
+        </div>
+        
+        <div class="flex items-center gap-6 text-2xl">
+          <i class="fa-solid fa-bell hover:text-pink-400 cursor-pointer"></i>
+          <i class="fa-solid fa-magnifying-glass hover:text-pink-400 cursor-pointer"></i>
+        </div>
+
+        <button onclick="window.location.href='index.html'" 
+                class="px-6 py-3 border border-pink-500 text-pink-400 hover:bg-pink-950/50 transition-all">
+          ← BACK TO HUB
+        </button>
+      </div>
+    </header>
+
+    <div class="p-8">
+      <!-- STATS ROW -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+        <div class="stat-card bg-zinc-950 border border-cyan-400/30 p-6 rounded-xl">
+          <div class="flex justify-between">
+            <div>
+              <div class="text-cyan-400 text-sm">TOTAL NETRUNNERS</div>
+              <div class="text-5xl font-bold mt-2">248,691</div>
+            </div>
+            <i class="fa-solid fa-users text-5xl text-cyan-400/30"></i>
+          </div>
+          <div class="text-green-400 text-sm mt-4">↑ 12.4% this cycle</div>
+        </div>
+
+        <div class="stat-card bg-zinc-950 border border-pink-400/30 p-6 rounded-xl">
+          <div class="flex justify-between">
+            <div>
+              <div class="text-pink-400 text-sm">ACTIVE SESSIONS</div>
+              <div class="text-5xl font-bold mt-2">87,442</div>
+            </div>
+            <i class="fa-solid fa-gamepad text-5xl text-pink-400/30"></i>
+          </div>
+          <div class="text-green-400 text-sm mt-4">Peak hour detected</div>
+        </div>
+
+        <div class="stat-card bg-zinc-950 border border-purple-400/30 p-6 rounded-xl">
+          <div class="flex justify-between">
+            <div>
+              <div class="text-purple-400 text-sm">ETH PROCESSED</div>
+              <div class="text-5xl font-bold mt-2">1.84M</div>
+            </div>
+            <i class="fa-solid fa-coins text-5xl text-purple-400/30"></i>
+          </div>
+          <div class="text-green-400 text-sm mt-4">+89k today</div>
+        </div>
+
+        <div class="stat-card bg-zinc-950 border border-amber-400/30 p-6 rounded-xl">
+          <div class="flex justify-between">
+            <div>
+              <div class="text-amber-400 text-sm">GAMES LIVE</div>
+              <div class="text-5xl font-bold mt-2">1,284</div>
+            </div>
+            <i class="fa-solid fa-server text-5xl text-amber-400/30"></i>
+          </div>
+          <div class="text-red-400 text-sm mt-4">3 servers under load</div>
+        </div>
+      </div>
+
+      <!-- CHARTS & TABLES -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- RECENT GAMES -->
+        <div class="lg:col-span-2 bg-zinc-950 border border-cyan-500/30 rounded-xl p-6">
+          <div class="flex justify-between mb-6">
+            <h2 class="text-2xl">RECENT UPLOADS</h2>
+            <button class="text-xs border border-cyan-400 px-4 py-2 hover:bg-cyan-900/30">+ UPLOAD NEW BUILD</button>
+          </div>
+          
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-cyan-500/30 text-left text-sm text-gray-400">
+                <th class="pb-3">GAME TITLE</th>
+                <th class="pb-3">DEVELOPER</th>
+                <th class="pb-3">STATUS</th>
+                <th class="pb-3">PLAYERS</th>
+                <th class="pb-3 text-right">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm divide-y divide-cyan-500/10">
+              <tr class="data-row h-14">
+                <td class="font-medium">Cyber Ronin: Nightfall</td>
+                <td class="text-cyan-300">KITSUNE_STUDIO</td>
+                <td><span class="px-3 py-1 bg-green-900 text-green-400 text-xs rounded">LIVE</span></td>
+                <td>42.8k</td>
+                <td class="text-right">
+                  <button class="text-pink-400 hover:text-pink-300">EDIT</button>
+                </td>
+              </tr>
+              <tr class="data-row h-14">
+                <td class="font-medium">Chrome Racers 2099</td>
+                <td class="text-cyan-300">SPEEDLINE_DEV</td>
+                <td><span class="px-3 py-1 bg-green-900 text-green-400 text-xs rounded">LIVE</span></td>
+                <td>31.2k</td>
+                <td class="text-right">
+                  <button class="text-pink-400 hover:text-pink-300">EDIT</button>
+                </td>
+              </tr>
+              <tr class="data-row h-14">
+                <td class="font-medium">Neon Haven: Expansion</td>
+                <td class="text-cyan-300">VOIDWALKER</td>
+                <td><span class="px-3 py-1 bg-yellow-900 text-yellow-400 text-xs rounded">REVIEW</span></td>
+                <td>8.9k</td>
+                <td class="text-right">
+                  <button class="text-pink-400 hover:text-pink-300">REVIEW</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <div class="space-y-8">
+          <!-- SYSTEM STATUS -->
+          <div class="bg-zinc-950 border border-cyan-500/30 rounded-xl p-6">
+            <h3 class="text-xl mb-6 flex items-center gap-3">
+              <span class="text-green-400">●</span> SYSTEM STATUS
+            </h3>
+            <div class="space-y-6">
+              <div class="flex justify-between">
+                <span>MAIN GRID</span>
+                <span class="text-green-400">99.98% UPTIME</span>
+              </div>
+              <div class="flex justify-between">
+                <span>NEURAL AI MODERATOR</span>
+                <span class="text-green-400">OPTIMAL</span>
+              </div>
+              <div class="flex justify-between">
+                <span>CRYPTO GATEWAY</span>
+                <span class="text-green-400">CONNECTED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="bg-zinc-950 border border-pink-500/30 rounded-xl p-6">
+            <h3 class="text-xl mb-6 neon-text">QUICK COMMANDS</h3>
+            <div class="grid grid-cols-2 gap-4 text-center">
+              <button onclick="alert('Broadcast sent to all netrunners')" 
+                      class="bg-black border border-pink-500 py-6 hover:bg-pink-950/30 transition-all">
+                BROADCAST
+              </button>
+              <button onclick="alert('Maintenance mode activated')" 
+                      class="bg-black border border-cyan-500 py-6 hover:bg-cyan-950/30 transition-all">
+                MAINTENANCE
+              </button>
+            </div>
+          </div>
+
+          <!-- LIVE ACTIVITY -->
+          <div class="bg-zinc-950 border border-cyan-500/30 rounded-xl p-6 h-full">
+            <h3 class="text-xl mb-4">LIVE ACTIVITY LOG</h3>
+            <div class="space-y-3 text-xs max-h-80 overflow-y-auto font-mono">
+              <div class="text-green-400">[22:41] ghost_kyoto88 completed mission in Neon Haven</div>
+              <div class="text-cyan-400">[22:40] New user registered: razor_99</div>
+              <div class="text-pink-400">[22:39] 420 ETH transaction processed</div>
+              <div class="text-amber-400">[22:38] High traffic detected on Server-07</div>
+              <div class="text-green-400">[22:37] SYNTHWAVE KILLERS reached 10k concurrent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Live clock
+    function updateTime() {
+      const timeEl = document.getElementById('current-time');
+      setInterval(() => {
+        const now = new Date();
+        timeEl.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+      }, 1000);
+    }
+    updateTime();
+
+    console.log('%cLEGACIA ADMIN CONSOLE CONNECTED', 'color: #ff00aa; font-size: 14px;');
+  </script>
+</body>
+</html>
