@@ -1,15 +1,10 @@
 <?php
+// 1. Database connection (Ensure db.php has no 'echo' statements)
 require_once 'db.php';
-
-
-if ($conn->connect_error) {
-    die("CRITICAL_ERROR: Database connection failed: " . $conn->connect_error);
-}
-
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    
+   
     $fullname = $_POST['fullname'];
     $email    = $_POST['email'];
     $username = $_POST['username'];
@@ -18,32 +13,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     
     if ($password !== $confirm) {
-        die("ERROR: Passwords do not match. System initialization aborted.");
+       
+        header("Location: signup.html?error=password_mismatch");
+        exit();
     }
 
-    
+   
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-   
+ 
     $stmt = $conn->prepare("INSERT INTO users (fullname, email, username, password) VALUES (?, ?, ?, ?)");
     $stmt->bind_param("ssss", $fullname, $email, $username, $hashed_password);
 
-   
+ 
     if ($stmt->execute()) {
+        
         header("Location: Dashboard.html");
         exit();
-        
-        
     } else {
-       
+      
         if ($conn->errno == 1062) {
-            echo "ERROR: Username or Email already exists in the grid.";
+            header("Location: signup.html?error=exists");
         } else {
-            echo "SYSTEM_FAILURE: " . $stmt->error;
+            header("Location: signup.html?error=system_failure");
         }
+        exit();
     }
 
-   
     $stmt->close();
     $conn->close();
 }
