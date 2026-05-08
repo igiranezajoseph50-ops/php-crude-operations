@@ -1,224 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEGACIA // INITIALIZE</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background: #0a0a0a;
-            color: #00ff9d;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(rgba(0, 255, 150, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 150, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 450px;
-            padding: 20px;
-            z-index: 2;
-        }
-
-        .login-card {
-            background: rgba(15, 15, 25, 0.95);
-            border: 2px solid #00ff9d;
-            border-radius: 12px;
-            padding: 45px 40px;
-            box-shadow: 
-                0 0 30px rgba(0, 255, 157, 0.4),
-                0 0 60px rgba(138, 43, 226, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #00ff9d, #8a2be2, transparent);
-            animation: scan 4s linear infinite;
-        }
-
-        @keyframes scan {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(300%); }
-        }
-
-        .logo {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.6rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #00ff9d, #00b8ff, #8a2be2);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 255, 157, 0.6);
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #00ff9d;
-            opacity: 0.8;
-            font-size: 0.9rem;
-            margin-bottom: 35px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        label {
-            display: block;
-            color: #00ff9d;
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-            opacity: 0.9;
-        }
-
-        input {
-            width: 100%;
-            padding: 15px 18px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid #00ff9d;
-            border-radius: 8px;
-            color: #00ff9d;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 1rem;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #8a2be2;
-            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 16px;
-            background: transparent;
-            color: #00ff9d;
-            border: 2px solid #00ff9d;
-            border-radius: 8px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            margin-top: 10px;
-            box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
-        }
-
-        .btn:hover {
-            background: #00ff9d;
-            color: #0a0a0a;
-            box-shadow: 0 0 25px rgba(0, 255, 157, 0.8);
-            transform: scale(1.03);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #00ff9d;
-            opacity: 0.7;
-            font-size: 0.9rem;
-        }
-
-        .footer a {
-            color: #8a2be2;
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            color: #ff00ff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACADEMIA // SIGN UP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'VT323', monospace; background: #0a0a0a; color: #00f0ff; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .cyber-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px); background-size: 50px 50px; z-index: 0; }
+    .auth-card { position: relative; z-index: 10; width: 100%; max-width: 480px; background: #0d0d1a; border: 1px solid rgba(0,240,255,0.25); padding: 40px; }
+    .neon-text { text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00aa; }
+    .field-group { position: relative; margin-bottom: 12px; }
+    .field-group i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(0,240,255,0.5); }
+    .field-group input, .field-group select { width: 100%; background: rgba(0,240,255,0.03); border: 1px solid rgba(0,240,255,0.2); color: #00f0ff; font-family: 'VT323', monospace; padding: 12px 12px 12px 42px; outline: none; }
+    .field-group select { appearance: none; }
+    .btn-primary { width: 100%; background: transparent; border: 1px solid #00f0ff; color: #00f0ff; font-family: 'VT323', monospace; font-size: 1.2rem; padding: 12px; cursor: pointer; transition: 0.3s; }
+    .btn-primary:hover { border-color: #ff00aa; color: #ff00aa; }
+    .tab-btn { flex: 1; padding: 12px; background: transparent; border: none; color: rgba(0,240,255,0.4); cursor: pointer; border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: #00f0ff; border-bottom-color: #ff00aa; }
+    .msg { padding: 10px; font-size: 0.9rem; display: none; margin-bottom: 10px; border: 1px solid red; color: red; }
+    .cyber-check { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 5px; }
+    #str-bar { display: flex; gap: 4px; margin-top: -8px; margin-bottom: 10px; }
+    .str-segment { flex: 1; height: 3px; background: rgba(0,240,255,0.1); }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="login-card">
-            <div class="logo">
-                <h1>LEGACIA</h1>
-            </div>
-            
-            <p class="subtitle">INITIALIZE NEW USER</p>
+    
+<div class="cyber-grid"></div>
 
-            <form action="register.php" method="POST">
-                <div class="form-group">
-                    <label>FULL NAME</label>
-                    <input type="text" name="fullname" placeholder="Alex Rivera" required>
-                </div>
+<div class="auth-card">
+  <form method="POST" action="signup.php">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div class="neon-text" style="font-size:2rem;letter-spacing:4px;">NEW RECRUIT</div>
+      </div>
 
-                <div class="form-group">
-                    <label>EMAIL ADDRESS</label>
-                    <input type="email" name="email" placeholder="you@neon-grid.net" required>
-                </div>
+      <div style="display:flex;border-bottom:1px solid rgba(0,240,255,0.15);margin-bottom:25px;">
+        <button type="button" class="tab-btn" onclick="window.location.href='login.html'">LOGIN</button>
+        <button type="button" class="tab-btn active">SIGN UP</button>
+      </div>
 
-                <div class="form-group">
-                    <label>USERNAME</label>
-                    <input type="text" name="username" placeholder="neo_user42" required>
-                </div>
+      <div id="signup-msg" class="msg"></div>
 
-                <div class="form-group">
-                    <label>PASSWORD</label>
-                    <input type="password" name="password" placeholder="••••••••" required>
-                </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field-group"><i class="fa-solid fa-id-card"></i><input type="text" id="signup-fname" name="fname" placeholder="FIRST NAME" required></div>
+        <div class="field-group"><i class="fa-solid fa-id-card"></i><input type="text" id="signup-lname" name="lname" placeholder="LAST NAME" required></div>
+      </div>
+      
+      <div class="field-group"><i class="fa-solid fa-at"></i><input type="email" id="signup-email" name="email" placeholder="EMAIL ADDRESS" required></div>
+      <div class="field-group"><i class="fa-solid fa-user"></i><input type="text" id="signup-user" name="username" placeholder="USERNAME" required></div>
+      
+      <div class="field-group">
+        <i class="fa-solid fa-shield-halved"></i>
+        <select id="signup-role" name="role" required>
+          <option value="" disabled selected>SELECT ROLE</option>
+          <option value="student">STUDENT</option>
+          <option value="teacher">TEACHER</option>
+        </select>
+      </div>
 
-                <div class="form-group">
-                    <label>CONFIRM PASSWORD</label>
-                    <input type="password" name="confirm_password" placeholder="••••••••" required>
-                </div>
+      <div class="field-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="signup-pass" name="password" placeholder="PASSWORD" oninput="checkStrength(this.value)" required>
+      </div>
+      
+      <div id="str-bar">
+        <div id="str-1" class="str-segment"></div>
+        <div id="str-2" class="str-segment"></div>
+        <div id="str-3" class="str-segment"></div>
+      </div>
 
-                <button type="submit" class="btn">CREATE ACCOUNT</button>
-            </form>
+      <label class="cyber-check"><input type="checkbox" id="agree-terms" required> I AGREE TO TERMS</label>
+      
+      <button type="submit" class="btn-primary">CREATE ACCOUNT →</button>
+      
+      <div style="text-align:center;font-size:0.9rem;color:rgba(0,240,255,0.5);margin-top:15px;">
+        ALREADY REGISTERED? <span onclick="window.location.href='login.html'" style="color:#ff00aa;cursor:pointer;">LOGIN →</span>
+      </div>
+  </form>
+</div>
 
-            <div class="footer">
-                ALREADY HAVE ACCESS? 
-                <a href="login.html">RETURN TO LOGIN</a>
-            </div>
-        </div>
-    </div>
+<script>
+  function checkStrength(val) {
+    const segments = [document.getElementById('str-1'), document.getElementById('str-2'), document.getElementById('str-3')];
+    let score = Math.min(val.length / 3, 3);
+    segments.forEach((s, i) => s.style.background = i < score ? '#ff00aa' : 'rgba(0,240,255,0.1)');
+  }
+</script>
 </body>
 </html>
