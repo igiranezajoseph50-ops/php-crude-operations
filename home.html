@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LEGACIA // GAMEHUB</title>
+  <title>ACADEMIA // SCHOOL MANAGEMENT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
-    @import url('https://fonts.googleapis.com/css2?family=VT323&amp;display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
     :root {
       --neon-cyan: #00f0ff;
@@ -16,22 +15,28 @@
       --neon-purple: #9d00ff;
     }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'VT323', monospace;
       background: #0a0a0a;
-      color: #00f0ff;
+      color: var(--neon-cyan);
       overflow-x: hidden;
     }
 
     .cyber-grid {
-      background-image: 
+      background-image:
         linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
     }
 
     .neon-text {
-      text-shadow: 
+      text-shadow:
         0 0 10px var(--neon-cyan),
         0 0 20px var(--neon-cyan),
         0 0 40px var(--neon-pink);
@@ -51,15 +56,8 @@
 
     .scanline {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        to bottom,
-        transparent 50%,
-        rgba(0, 255, 100, 0.03) 50%
-      );
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0, 255, 100, 0.03) 50%);
       background-size: 100% 4px;
       pointer-events: none;
       animation: scan 6s linear infinite;
@@ -72,19 +70,10 @@
       100% { transform: translateY(100%); }
     }
 
-    .card-hover {
-      transition: all 0.3s ease;
-    }
-    
-    .card-hover:hover {
-      transform: translateY(-12px) scale(1.04);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
-    }
-
     .nav-link {
       position: relative;
     }
-    
+
     .nav-link:after {
       content: '';
       position: absolute;
@@ -96,258 +85,236 @@
       box-shadow: 0 0 10px var(--neon-pink);
       transition: all 0.3s;
     }
-    
+
     .nav-link:hover:after {
       width: 100%;
+    }
+
+    .panel {
+      background: rgba(9, 9, 18, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+    }
+
+    .panel-hover {
+      transition: all 0.3s ease;
+    }
+
+    .panel-hover:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 0, 170, 0.7);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
     }
   </style>
 </head>
 <body class="cyber-grid min-h-screen relative">
-  <!-- SCANLINE OVERLAY -->
   <div class="scanline"></div>
 
-  <!-- NAVBAR -->
   <nav class="border-b border-cyan-500/30 bg-black/80 backdrop-blur-md fixed w-full z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-pink-500 rounded flex items-center justify-center text-black font-bold text-2xl rotate-12 shadow-[0_0_15px_#00f0ff]">
-          L
+          A
         </div>
         <div>
-          <span class="text-3xl tracking-widest neon-text glitch">LEGACIA</span>
-          <span class="text-xs block text-pink-400 tracking-[4px] -mt-1">GAMEHUB</span>
+          <span class="text-3xl tracking-widest neon-text glitch">ACADEMIA</span>
+          <span class="text-xs block text-pink-400 tracking-[4px] -mt-1">SCHOOL OS</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-8 text-lg">
-        <a href="#" class="nav-link text-cyan-300 hover:text-white">ARCADE</a>
-        <a href="#" class="nav-link text-cyan-300 hover:text-white">MISSIONS</a>
-        <a href="#" class="nav-link text-cyan-300 hover:text-white">NETRUNNERS</a>
-        <a href="#" class="nav-link text-cyan-300 hover:text-white">BLACK MARKET</a>
-        <a href="#" class="nav-link text-cyan-300 hover:text-white">HUB</a>
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="#modules" class="nav-link text-cyan-300 hover:text-white">MODULES</a>
+        <a href="#records" class="nav-link text-cyan-300 hover:text-white">RECORDS</a>
+        <a href="#workflow" class="nav-link text-cyan-300 hover:text-white">WORKFLOW</a>
+        <a href="#access" class="nav-link text-cyan-300 hover:text-white">ACCESS</a>
       </div>
 
-      <div class="flex items-center gap-4">
-        <div class="px-4 py-2 border border-cyan-400/50 rounded hover:bg-cyan-900/30 cursor-pointer flex items-center gap-2 text-sm">
-          <i class="fa-solid fa-wallet"></i>
-          <span>0.042 ETH</span>
-        </div>
-        <div class="w-9 h-9 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full border-2 border-white/30 flex items-center justify-center text-xs font-bold">IG</div>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="px-4 py-2 border border-cyan-400/50 hover:bg-cyan-900/30 text-sm tracking-widest">LOGIN</a>
+        <a href="signup.html" class="px-4 py-2 border border-pink-500/60 text-pink-400 hover:bg-pink-950/30 text-sm tracking-widest">SIGN UP</a>
       </div>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header class="pt-24 pb-16 relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(at_center,#4b0082_0%,transparent_70%)] opacity-60"></div>
-    
+  <header class="pt-28 pb-16 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="flex flex-col items-center text-center pt-12">
-        <div class="inline-flex items-center gap-2 bg-black/70 border border-pink-500/50 px-6 py-2 rounded-full mb-6">
-          <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-          <span class="text-green-400 tracking-widest text-sm">ONLINE • 248,691 NETRUNNERS CONNECTED</span>
-        </div>
-        
-        <h1 class="text-8xl md:text-[140px] font-bold tracking-tighter neon-text glitch leading-none mb-4">
-          LEGACIA
-        </h1>
-        <p class="text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-400 to-purple-400 mb-8">
-          GAMEHUB v0.8.4
-        </p>
-        
-        <div class="max-w-2xl mx-auto text-xl mb-12 text-gray-300">
-          Enter the last free megacity. Play. Compete. Own.<br>
-          <span class="text-pink-400">No corpo. No rules. Just legacy.</span>
+      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center pt-10">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-black/70 border border-green-500/50 px-5 py-2 mb-6">
+            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            <span class="text-green-400 tracking-widest text-sm">CAMPUS SYSTEM ONLINE</span>
+          </div>
+
+          <h1 class="text-7xl md:text-[118px] font-bold tracking-tighter neon-text glitch leading-none mb-6">
+            ACADEMIA
+          </h1>
+          <p class="text-3xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-400 to-purple-400 mb-8">
+            SCHOOL MANAGEMENT SYSTEM
+          </p>
+
+          <div class="max-w-2xl text-2xl text-gray-300 mb-10">
+            Manage students, teachers, classes, attendance, reports, and school records from one connected admin console.
+          </div>
+
+          <div class="flex flex-wrap gap-5">
+            <button onclick="window.location.href='login.html'"
+              class="px-10 py-5 bg-gradient-to-r from-cyan-500 to-pink-500 text-black font-bold text-2xl tracking-widest hover:brightness-110 transition-all border-4 border-white/30 shadow-[0_0_40px_#ff00aa]">
+              ENTER SYSTEM
+            </button>
+            <button onclick="window.location.href='signup.html'"
+              class="px-8 py-5 border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-950/50 transition-all text-xl flex items-center gap-3">
+              <i class="fa-solid fa-user-plus"></i>
+              CREATE ACCOUNT
+            </button>
+          </div>
         </div>
 
-        <div class="flex gap-6">
-          <button onclick="window.location.href='login.html'" 
-                  class="px-12 py-6 bg-gradient-to-r from-cyan-500 to-pink-500 text-black font-bold text-2xl tracking-widest hover:brightness-110 transition-all border-4 border-white/30 shadow-[0_0_40px_#ff00aa]">
-            ENTER THE GRID
-          </button>
-          
-          <button class="px-8 py-6 border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-950/50 transition-all text-xl flex items-center gap-3">
-            <i class="fa-solid fa-gamepad"></i>
-            BROWSE ARCADE
-          </button>
-        </div>
-
-        <!-- TRUST BAR -->
-        <div class="mt-16 flex items-center gap-8 text-xs opacity-70">
-          <div>POWERED BY NEONCHAIN</div>
-          <div>●</div>
-          <div>42K GAMES UPLOADED</div>
-          <div>●</div>
-          <div>IMMERSIVE VR SUPPORT</div>
+        <div class="panel p-6">
+          <div class="flex items-center justify-between border-b border-cyan-500/20 pb-4 mb-5">
+            <div>
+              <div class="text-sm text-pink-400 tracking-[4px]">LIVE CONTROL BOARD</div>
+              <div class="text-3xl neon-text">TODAY'S CAMPUS</div>
+            </div>
+            <i class="fa-solid fa-school text-4xl text-cyan-300"></i>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="border border-cyan-500/20 bg-black/50 p-5">
+              <div class="text-4xl text-white">1,248</div>
+              <div class="text-sm text-cyan-400 tracking-widest">STUDENTS</div>
+            </div>
+            <div class="border border-pink-500/20 bg-black/50 p-5">
+              <div class="text-4xl text-white">86</div>
+              <div class="text-sm text-pink-400 tracking-widest">STAFF</div>
+            </div>
+            <div class="border border-purple-500/20 bg-black/50 p-5">
+              <div class="text-4xl text-white">42</div>
+              <div class="text-sm text-purple-300 tracking-widest">COURSES</div>
+            </div>
+            <div class="border border-green-500/20 bg-black/50 p-5">
+              <div class="text-4xl text-white">97%</div>
+              <div class="text-sm text-green-400 tracking-widest">ATTENDANCE</div>
+            </div>
+          </div>
+          <div class="mt-5 text-sm text-gray-400 border-t border-cyan-500/20 pt-4">
+            Last sync: admissions, finance, attendance, and class schedules.
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- floating holograms -->
-    <div class="absolute top-32 right-12 text-xs border border-cyan-400/30 bg-black/60 px-4 py-2 rotate-12 hidden lg:block">
-      NEW DROP<br>
-      <span class="text-pink-400">CYBER SAMURAI 2078</span>
     </div>
   </header>
 
-  <!-- FEATURED GAMES -->
-  <section class="max-w-7xl mx-auto px-6 py-12">
+  <section id="modules" class="max-w-7xl mx-auto px-6 py-14">
     <div class="flex justify-between items-end mb-8">
-      <h2 class="text-5xl neon-text">FEATURED RUNS</h2>
-      <a href="#" class="text-pink-400 hover:underline flex items-center gap-2">
-        VIEW ALL <i class="fa-solid fa-arrow-right"></i>
-      </a>
+      <h2 class="text-5xl neon-text">CORE MODULES</h2>
+      <span class="text-pink-400 tracking-widest">ADMIN TOOLS READY</span>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-      <!-- Game Card 1 -->
-      <div class="card-hover group bg-zinc-950 border border-cyan-500/30 rounded-xl overflow-hidden">
-        <div class="h-52 bg-gradient-to-br from-purple-900 to-black relative">
-          <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-20">⚔️</div>
-          <div class="absolute top-3 right-3 bg-black/70 text-xs px-2 py-1 rounded">NEW</div>
-        </div>
-        <div class="p-4">
-          <div class="text-pink-400 text-sm mb-1">NEON BLADE</div>
-          <div class="text-lg font-bold">Cyber Ronin: Nightfall</div>
-          <div class="flex justify-between text-xs mt-4">
-            <span class="text-green-400">98% ★</span>
-            <span>4.2k playing</span>
-          </div>
-        </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-user-graduate text-4xl text-cyan-300 mb-4"></i>
+        <div class="text-3xl mb-2">STUDENT RECORDS</div>
+        <div class="text-gray-400 text-xl">Register learners, update profiles, track class placement, and keep academic history connected.</div>
       </div>
-
-      <!-- Game Card 2 -->
-      <div class="card-hover group bg-zinc-950 border border-cyan-500/30 rounded-xl overflow-hidden">
-        <div class="h-52 bg-gradient-to-br from-rose-900 to-black relative">
-          <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-20">🏎️</div>
-        </div>
-        <div class="p-4">
-          <div class="text-pink-400 text-sm mb-1">STREET RUSH</div>
-          <div class="text-lg font-bold">CHROME RACERS 2099</div>
-          <div class="flex justify-between text-xs mt-4">
-            <span class="text-green-400">94% ★</span>
-            <span>12.8k playing</span>
-          </div>
-        </div>
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-chalkboard-user text-4xl text-pink-400 mb-4"></i>
+        <div class="text-3xl mb-2">STAFF PORTAL</div>
+        <div class="text-gray-400 text-xl">Manage teachers, departments, duties, course allocation, and staff contact records.</div>
       </div>
-
-      <!-- Game Card 3 -->
-      <div class="card-hover group bg-zinc-950 border border-cyan-500/30 rounded-xl overflow-hidden">
-        <div class="h-52 bg-gradient-to-br from-cyan-900 to-black relative">
-          <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-20">🌆</div>
-        </div>
-        <div class="p-4">
-          <div class="text-pink-400 text-sm mb-1">OPEN WORLD</div>
-          <div class="text-lg font-bold">NEON HAVEN</div>
-          <div class="flex justify-between text-xs mt-4">
-            <span class="text-green-400">89% ★</span>
-            <span>7.1k playing</span>
-          </div>
-        </div>
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-book-open text-4xl text-purple-300 mb-4"></i>
+        <div class="text-3xl mb-2">COURSES</div>
+        <div class="text-gray-400 text-xl">Organize subjects, classes, rooms, schedules, course status, and learning resources.</div>
       </div>
-
-      <!-- More cards... -->
-      <div class="card-hover group bg-zinc-950 border border-cyan-500/30 rounded-xl overflow-hidden">
-        <div class="h-52 bg-gradient-to-br from-amber-900 to-black relative">
-          <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-20">🔫</div>
-        </div>
-        <div class="p-4">
-          <div class="text-pink-400 text-sm mb-1">FPS</div>
-          <div class="text-lg font-bold">SYNTHWAVE KILLERS</div>
-          <div class="flex justify-between text-xs mt-4">
-            <span class="text-green-400">96% ★</span>
-            <span>3.9k playing</span>
-          </div>
-        </div>
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-calendar-check text-4xl text-green-400 mb-4"></i>
+        <div class="text-3xl mb-2">ATTENDANCE</div>
+        <div class="text-gray-400 text-xl">Monitor daily attendance, late arrivals, absences, and class participation patterns.</div>
       </div>
-
-      <div class="card-hover group bg-zinc-950 border border-cyan-500/30 rounded-xl overflow-hidden relative">
-        <div class="h-52 bg-black flex items-center justify-center">
-          <div class="text-center">
-            <div class="text-4xl mb-2">+142</div>
-            <div class="text-cyan-400 text-sm">MORE RUNS LOADING...</div>
-          </div>
-        </div>
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-chart-line text-4xl text-amber-300 mb-4"></i>
+        <div class="text-3xl mb-2">REPORTS</div>
+        <div class="text-gray-400 text-xl">View academic performance, student growth, enrollment trends, and school activity logs.</div>
+      </div>
+      <div class="panel panel-hover p-6">
+        <i class="fa-solid fa-shield-halved text-4xl text-red-400 mb-4"></i>
+        <div class="text-3xl mb-2">SECURITY</div>
+        <div class="text-gray-400 text-xl">Control access, protect accounts, audit system activity, and manage active sessions.</div>
       </div>
     </div>
   </section>
 
-  <!-- CATEGORIES -->
-  <section class="bg-black/70 py-12 border-t border-b border-cyan-500/20">
+  <section id="records" class="bg-black/70 py-14 border-t border-b border-cyan-500/20">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-4xl mb-8 neon-text">BREACH THE GENRES</h2>
-      <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-pink-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">⚔️</div>
-          <div class="text-xl">CYBERPUNK RPG</div>
+      <h2 class="text-4xl mb-8 neon-text">SCHOOL DATA STREAM</h2>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="panel p-6 text-center">
+          <div class="text-5xl mb-2">12</div>
+          <div class="text-xl text-cyan-300">ACTIVE CLASSES</div>
         </div>
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-cyan-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">🏎️</div>
-          <div class="text-xl">NEON RACERS</div>
+        <div class="panel p-6 text-center">
+          <div class="text-5xl mb-2">328</div>
+          <div class="text-xl text-pink-400">NEW APPLICATIONS</div>
         </div>
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-purple-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">🔫</div>
-          <div class="text-xl">TACTICAL SHOOTERS</div>
+        <div class="panel p-6 text-center">
+          <div class="text-5xl mb-2">64</div>
+          <div class="text-xl text-purple-300">OPEN TASKS</div>
         </div>
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-rose-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">🌐</div>
-          <div class="text-xl">MMO NETRUN</div>
-        </div>
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-emerald-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">🧠</div>
-          <div class="text-xl">BRAIN DANCE</div>
-        </div>
-        <div class="bg-zinc-900 hover:bg-zinc-800 p-6 text-center border border-transparent hover:border-yellow-500/50 transition-all cursor-pointer">
-          <div class="text-5xl mb-4">🎮</div>
-          <div class="text-xl">RETRO ARCADE</div>
+        <div class="panel p-6 text-center">
+          <div class="text-5xl mb-2">24</div>
+          <div class="text-xl text-green-400">REPORTS READY</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- LIVE ACTIVITY -->
-  <section class="max-w-7xl mx-auto px-6 py-16">
-    <div class="flex justify-between mb-8">
-      <h2 class="text-4xl neon-text">LIVE IN THE CITY</h2>
-      <div class="text-green-400 flex items-center gap-2">
-        <div class="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
-        87,342 NETRUNNERS ONLINE
+  <section id="workflow" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1">
+        <h2 class="text-5xl neon-text mb-4">ADMIN WORKFLOW</h2>
+        <p class="text-2xl text-gray-300">A clear path for school daily operations, from registration to reporting.</p>
       </div>
-    </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="border border-cyan-500/30 p-6 bg-zinc-950/70">
-        <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">Just Joined</div>
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-purple-600 rounded-xl"></div>
-          <div>
-            <div class="font-bold">ghost_kyoto88</div>
-            <div class="text-sm text-cyan-400">entered Neon Haven</div>
-          </div>
+      <div class="lg:col-span-2 grid md:grid-cols-2 gap-5">
+        <div class="panel p-6">
+          <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">STEP 01</div>
+          <div class="text-3xl">REGISTER USERS</div>
+          <div class="text-gray-400 text-xl mt-2">Create student, teacher, and administrator accounts.</div>
         </div>
-      </div>
-      <div class="border border-cyan-500/30 p-6 bg-zinc-950/70">
-        <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">TOURNAMENT</div>
-        <div class="font-bold text-xl">CHROME CUP FINALS</div>
-        <div class="text-sm text-amber-400 mt-1">Prize pool: 420 ETH • Live now</div>
-      </div>
-      <div class="border border-cyan-500/30 p-6 bg-zinc-950/70">
-        <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">HOT DROP</div>
-        <div class="text-lg">New DLC for <span class="text-cyan-300">SYNTHWAVE KILLERS</span> released</div>
+        <div class="panel p-6">
+          <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">STEP 02</div>
+          <div class="text-3xl">MANAGE RECORDS</div>
+          <div class="text-gray-400 text-xl mt-2">Update personal information, roles, classes, and enrollment status.</div>
+        </div>
+        <div class="panel p-6">
+          <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">STEP 03</div>
+          <div class="text-3xl">TRACK ACTIVITY</div>
+          <div class="text-gray-400 text-xl mt-2">Follow attendance, course progress, and system events.</div>
+        </div>
+        <div class="panel p-6">
+          <div class="uppercase text-xs tracking-widest text-pink-400 mb-2">STEP 04</div>
+          <div class="text-3xl">REVIEW REPORTS</div>
+          <div class="text-gray-400 text-xl mt-2">Use dashboard summaries to guide school decisions.</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="bg-black border-t border-cyan-500/30 py-12 text-center text-xs text-gray-500">
+  <section id="access" class="max-w-7xl mx-auto px-6 pb-16">
+    <div class="panel p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="text-sm text-pink-400 tracking-[4px] mb-2">SECURE ACCESS NODE</div>
+        <h2 class="text-5xl neon-text">READY TO ENTER THE SCHOOL SYSTEM?</h2>
+      </div>
+      <div class="flex gap-4">
+        <a href="login.html" class="px-8 py-4 border border-cyan-400 text-cyan-300 hover:bg-cyan-950/40 text-xl tracking-widest">LOGIN</a>
+        <a href="signup.html" class="px-8 py-4 border border-pink-500 text-pink-400 hover:bg-pink-950/40 text-xl tracking-widest">SIGN UP</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black border-t border-cyan-500/30 py-10 text-center text-xs text-gray-500">
     <div class="max-w-7xl mx-auto px-6">
-      © 2077 LEGACIA GAMEHUB • ALL RIGHTS RESERVED IN THE MATRIX<br>
-      <span class="text-cyan-400">NOT AFFILIATED WITH ANY CORPOS</span>
+      &copy; 2026 ACADEMIA SCHOOL MANAGEMENT SYSTEM<br>
+      <span class="text-cyan-400">STUDENT RECORDS • STAFF PORTAL • COURSES • ATTENDANCE • REPORTS</span>
     </div>
   </footer>
-
-  <script>
-    // Simple tailwind script already included
-    console.log('%cLEGACIA GAMEHUB initialized. Welcome, netrunner.', 'color: #00f0ff; font-family: monospace');
-  </script>
 </body>
 </html>
