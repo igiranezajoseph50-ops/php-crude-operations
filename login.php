@@ -1,32 +1,32 @@
 <?php
 session_start();
-require_once 'db.php'; 
+include 'db.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $email    = mysqli_real_escape_string($conn, $_POST['email']);
-    $password = $_POST['password'];
+    $user = $_POST['username'];
+    $pass = $_POST['password'];
 
-    
-    $query  = "SELECT * FROM users WHERE email = '$email' LIMIT 1";
-    $result = mysqli_query($conn, $query);
+    $sql = "SELECT * FROM users WHERE username='$user' OR email='$user'";
+    $result = $conn->query($sql);
 
-    if ($result && mysqli_num_rows($result) > 0) {
-        $user = mysqli_fetch_assoc($result);
-
-       
-        if (password_verify($password, $user['password'])) {
-            $_SESSION['user_id'] = $user['id'];
-
-            
-            header("Location: Dashboard.html");
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        
+        if ($pass == $row['password']) {
+            $_SESSION['user_id'] = $row['id'];
+            $_SESSION['username'] = $row['username'];
+            $_SESSION['role'] = $row['role'];
+            header("Location: dashboard.php");
             exit();
+        } else { 
+            echo "Invalid password.<br><br>";
+            echo "<a href='login.html'>Back</a>";
         }
+    } else { 
+        echo "User not found.<br><br>";
+        echo "<a href='login.html'>Back</a>";
     }
-    
-    die("Login failed: Password or Email is incorrect.");
-} else {
-   
-    header("Location: Dashboard.html");
-    exit();
+
+    $conn->close();
 }
 ?>
