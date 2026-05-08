@@ -1,242 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEGACIA // LOGIN</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto Mono', monospace;
-            background: #0a0a0a;
-            color: #00ff9d;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-     
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(rgba(0, 255, 150, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 150, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-            z-index: 2;
-        }
-
-        .login-card {
-            background: rgba(15, 15, 25, 0.95);
-            border: 2px solid #00ff9d;
-            border-radius: 12px;
-            padding: 50px 40px;
-            box-shadow: 
-                0 0 30px rgba(0, 255, 157, 0.4),
-                0 0 60px rgba(138, 43, 226, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #00ff9d, #8a2be2, transparent);
-            animation: scan 4s linear infinite;
-        }
-
-        @keyframes scan {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(300%); }
-        }
-
-        .logo {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .logo h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #00ff9d, #00b8ff, #8a2be2);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(0, 255, 157, 0.6);
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #00ff9d;
-            opacity: 0.8;
-            font-size: 0.95rem;
-            margin-bottom: 40px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .form-group {
-            margin-bottom: 28px;
-        }
-
-        label {
-            display: block;
-            color: #00ff9d;
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-            opacity: 0.9;
-        }
-
-        input {
-            width: 100%;
-            padding: 16px 18px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid #00ff9d;
-            border-radius: 8px;
-            color: #00ff9d;
-            font-family: 'Roboto Mono', monospace;
-            font-size: 1rem;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #8a2be2;
-            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
-        }
-
-        .options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 20px 0 35px 0;
-            font-size: 0.9rem;
-        }
-
-        .checkbox {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #00ff9d;
-            opacity: 0.9;
-        }
-
-        .forgot {
-            color: #8a2be2;
-            text-decoration: none;
-        }
-
-        .forgot:hover {
-            color: #ff00ff;
-            text-shadow: 0 0 10px #ff00ff;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 16px;
-            background: transparent;
-            color: #00ff9d;
-            border: 2px solid #00ff9d;
-            border-radius: 8px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
-        }
-
-        .btn:hover {
-            background: #00ff9d;
-            color: #0a0a0a;
-            box-shadow: 0 0 25px rgba(0, 255, 157, 0.8);
-            transform: scale(1.03);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #00ff9d;
-            opacity: 0.7;
-            font-size: 0.9rem;
-        }
-
-        .footer a {
-            color: #8a2be2;
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            color: #ff00ff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACADEMIA // LOGIN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'VT323', monospace; background: #0a0a0a; color: #00f0ff; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .cyber-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px); background-size: 50px 50px; animation: gridPulse 4s ease-in-out infinite; z-index: 0; }
+    @keyframes gridPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+    .scanline { position: fixed; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(0,255,80,0.03) 50%); background-size: 100% 4px; pointer-events: none; animation: scan 8s linear infinite; z-index: 1; opacity: 0.1; }
+    @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(300%); } }
+    .corner-tl, .corner-tr, .corner-bl, .corner-br { position: fixed; width: 120px; height: 120px; z-index: 2; }
+    .corner-tl { top: 0; left: 0; border-top: 2px solid rgba(0,240,255,0.4); border-left: 2px solid rgba(0,240,255,0.4); }
+    .corner-tr { top: 0; right: 0; border-top: 2px solid rgba(255,0,170,0.4); border-right: 2px solid rgba(255,0,170,0.4); }
+    .corner-bl { bottom: 0; left: 0; border-bottom: 2px solid rgba(255,0,170,0.4); border-left: 2px solid rgba(255,0,170,0.4); }
+    .corner-br { bottom: 0; right: 0; border-bottom: 2px solid rgba(0,240,255,0.4); border-right: 2px solid rgba(0,240,255,0.4); }
+    .auth-card { position: relative; z-index: 10; width: 100%; max-width: 480px; background: linear-gradient(135deg, #0d0d1a, #0a0a0a); border: 1px solid rgba(0,240,255,0.25); padding: 48px 40px; animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .neon-text { text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #ff00aa; }
+    .field-group { position: relative; }
+    .field-group i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(0,240,255,0.5); font-size: 16px; pointer-events: none; }
+    .field-group input { width: 100%; background: rgba(0,240,255,0.03); border: 1px solid rgba(0,240,255,0.2); color: #00f0ff; font-family: 'VT323', monospace; font-size: 1.1rem; padding: 14px 14px 14px 42px; outline: none; transition: all 0.2s; letter-spacing: 1px; }
+    .field-group input:focus { border-color: #ff00aa; background: rgba(255,0,170,0.04); box-shadow: 0 0 16px rgba(255,0,170,0.15); }
+    .toggle-pw { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(0,240,255,0.4); pointer-events: auto !important; }
+    .btn-primary { width: 100%; background: transparent; border: 1px solid #00f0ff; color: #00f0ff; font-family: 'VT323', monospace; font-size: 1.3rem; letter-spacing: 3px; padding: 16px; cursor: pointer; position: relative; transition: all 0.3s; }
+    .btn-primary:hover { border-color: #ff00aa; color: #ff00aa; box-shadow: 0 0 20px rgba(255,0,170,0.3); }
+    .divider { display: flex; align-items: center; gap: 12px; color: rgba(0,240,255,0.3); font-size: 0.85rem; margin: 15px 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(0,240,255,0.15); }
+    .tab-btn { flex: 1; padding: 12px; font-family: 'VT323', monospace; font-size: 1.1rem; letter-spacing: 2px; background: transparent; border: none; color: rgba(0,240,255,0.4); border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: #00f0ff; border-bottom-color: #ff00aa; text-shadow: 0 0 8px rgba(0,240,255,0.5); }
+    .status-bar { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px 24px; background: rgba(0,0,0,0.8); border-bottom: 1px solid rgba(0,240,255,0.1); font-size: 0.75rem; color: rgba(0,240,255,0.4); z-index: 20; }
+    .msg { padding: 10px 14px; font-size: 0.9rem; display: none; margin-bottom: 10px; }
+    .msg.error { border: 1px solid rgba(255,50,50,0.4); background: rgba(255,0,0,0.05); color: #ff4444; }
+    .msg.success { border: 1px solid rgba(0,255,100,0.4); background: rgba(0,255,100,0.05); color: #00ff64; }
+    .msg.show { display: block; }
+    .cyber-check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: rgba(0,240,255,0.7); }
+    .cyber-check input { display: none; }
+    .cyber-check .box { width: 18px; height: 18px; border: 1px solid rgba(0,240,255,0.4); display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .cyber-check input:checked ~ .box { border-color: #ff00aa; background: rgba(255,0,170,0.1); }
+    .cyber-check input:checked ~ .box::after { content: '✓'; color: #ff00aa; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="login-card">
-            <div class="logo">
-                <h1>LEGACIA</h1>
-            </div>
-            
-            <p class="subtitle">SYSTEM ACCESS PROTOCOL</p>
+<div class="cyber-grid"></div><div class="scanline"></div>
+<div class="corner-tl"></div><div class="corner-tr"></div><div class="corner-bl"></div><div class="corner-br"></div>
 
-            <form action="login.php" method="POST">
-                <div class="form-group">
-                    <label>USERNAME / EMAIL</label>
-                    <input type="text" name="email" placeholder="user@neon-grid.net" required>
-                </div>
+<div class="status-bar">
+  <div>SYSTEM ONLINE // NODE-01</div>
+  <div id="status-time"></div>
+  <div style="color:#ff00aa">● ENCRYPTED</div>
+</div>
 
-                <div class="form-group">
-                    <label>PASSWORD</label>
-                    <input type="password" name="password" placeholder="••••••••" required>
-                </div>
+<div class="auth-card">
+  <div style="text-align:center;margin-bottom:32px;">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:linear-gradient(135deg,#00f0ff,#ff00aa);border-radius:8px;font-size:2rem;font-weight:bold;color:#000;transform:rotate(12deg);margin-bottom:16px;">A</div>
+    <div class="neon-text" style="font-size:2.6rem;letter-spacing:6px;">ACADEMIA</div>
+    <div style="color:rgba(255,0,170,0.8);font-size:0.85rem;letter-spacing:4px;">ADMIN CONSOLE v1.0.0</div>
+  </div>
 
-                <div class="options">
-                    <label class="checkbox">
-                        <input type="checkbox" name="remember"> 
-                        <span>REMAIN CONNECTED</span>
-                    </label>
-                    <a href="#" class="forgot">RECOVER ACCESS</a>
-                </div>
+  <div style="display:flex;border-bottom:1px solid rgba(0,240,255,0.15);margin-bottom:32px;">
+    <button class="tab-btn active">LOGIN</button>
+    <button class="tab-btn" onclick="window.location.href='signup.html'">SIGN UP</button>
+  </div>
 
-                <button type="submit" class="btn">CONNECT</button>
-            </form>
+  <div id="form-login">
+    <form method="POST" action="login.php" style="display:flex;flex-direction:column;gap:18px;">
+      
+      <div id="login-msg" class="msg error"></div>
 
-            <div class="footer">
-                NEW MEMBER? <a href="signup.html">INITIALIZE ACCOUNT</a>
-            </div>
-        </div>
-    </div>
+      <div class="field-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="login-user" name="username" placeholder="USERNAME OR EMAIL" required>
+      </div>
+
+      <div class="field-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="login-pass" name="password" placeholder="PASSWORD" required>
+        <i class="fa-solid fa-eye toggle-pw" onclick="togglePw('login-pass', this)"></i>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <label class="cyber-check"><input type="checkbox" name="remember"><span class="box"></span> REMEMBER ME</label>
+        <a href="#" style="color:rgba(255,0,170,0.7);font-size:0.9rem;text-decoration:none;">FORGOT PASSWORD?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">AUTHENTICATE →</button>
+
+      <div class="divider">OR CONTINUE WITH</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <button type="button" class="btn-primary" style="font-size:1rem;padding:10px;"><i class="fa-brands fa-google"></i> GOOGLE</button>
+        <button type="button" class="btn-primary" style="font-size:1rem;padding:10px;"><i class="fa-brands fa-microsoft"></i> MICROSOFT</button>
+      </div>
+
+      <div style="text-align:center;font-size:0.9rem;color:rgba(0,240,255,0.5);margin-top:10px;">
+        NO ACCOUNT? <span onclick="window.location.href='signup.php'" style="color:#ff00aa;cursor:pointer;">REGISTER HERE →</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  setInterval(() => { document.getElementById('status-time').textContent = new Date().toLocaleTimeString('en-US', { hour12: false }); }, 1000);
+  function togglePw(id, icon) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    icon.classList.toggle('fa-eye-slash');
+  }
+</script>
 </body>
 </html>
