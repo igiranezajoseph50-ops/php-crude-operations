@@ -1,13 +1,12 @@
 <?php
-$SERVER_NAME = "localhost";
-$DB_name = "neon_db";
-$DB_user_name = "root";
-$DB_user_password = "GL7jo@101";
+$servername = "localhost";
+$username = "root";
+$password = "GL7jo@101";
+$dbname = "neon_db";
 
-$conn = mysqli_connect($SERVER_NAME, $DB_user_name, $DB_user_password, $DB_name);
+$conn = new mysqli($servername, $username, $password, $dbname);
 
-if(!$conn){
-    exit("Connection failed: ".mysqli_connect_error());
+if ($conn->connect_error) {
+    exit("Connection failed: " . $conn->connect_error);
 }
-// Removed the 'echo' from here to allow redirects to work
 ?>
